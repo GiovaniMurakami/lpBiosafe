@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SERVICES, WHATSAPP_NUMBER, WHATSAPP_URL } from '../data'
+import { SERVICES, WHATSAPP_URL } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import Icon from './Icon'
 
@@ -13,10 +13,14 @@ const initial = {
   lgpd: false,
 }
 
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
 export default function ContactForm({ onOpenPrivacy }) {
   const ref = useReveal()
   const [form, setForm] = useState(initial)
   const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -26,28 +30,48 @@ export default function ContactForm({ onOpenPrivacy }) {
     }))
   }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    if (!form.lgpd) return
+    if (!form.lgpd || loading) return
 
-    const text = [
-      '*Solicitação de Orçamento — BioSafe Pest*',
-      `Empresa: ${form.company}`,
-      `Responsável: ${form.name}`,
-      `Telefone/WhatsApp: ${form.phone}`,
-      `E-mail: ${form.email}`,
-      `Serviço: ${form.service || 'Não informado'}`,
-      `Mensagem: ${form.message || '—'}`,
-      'Consentimento LGPD: Sim',
-    ].join('\n')
+    if (!API_URL) {
+      setError('API de contato não configurada. Defina VITE_API_URL.')
+      return
+    }
 
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-      '_blank',
-      'noopener,noreferrer',
-    )
-    setSent(true)
-    setForm(initial)
+    setLoading(true)
+    setError('')
+    setSent(false)
+
+    try {
+      const response = await fetch(`${API_URL}/contato`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          company: form.company,
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          service: form.service,
+          message: form.message || undefined,
+          lgpd: true,
+        }),
+      })
+
+      const data = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setError(data.mensagem || 'Não foi possível enviar. Tente novamente.')
+        return
+      }
+
+      setSent(true)
+      setForm(initial)
+    } catch {
+      setError('Falha de conexão. Verifique sua internet e tente novamente.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -176,8 +200,8 @@ export default function ContactForm({ onOpenPrivacy }) {
           </div>
 
           <div className="form-actions">
-            <button className="btn btn-primary btn-lg" type="submit">
-              Quero Receber um Orçamento
+            <button className="btn btn-primary btn-lg" type="submit" disabled={loading}>
+              {loading ? 'Enviando…' : 'Quero Receber um Orçamento'}
             </button>
             <a
               className="btn btn-whatsapp btn-lg"
@@ -192,8 +216,12 @@ export default function ContactForm({ onOpenPrivacy }) {
 
           {sent && (
             <p className="form-success" role="status">
-              Solicitação aberta no WhatsApp. Se a janela não abriu, use o botão
-              Preferir WhatsApp.
+              Solicitação recebida com sucesso. Em breve retornamos o contato.
+            </p>
+          )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
             </p>
           )}
         </form>

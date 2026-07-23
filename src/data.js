@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = '5519994730022'
+export const WHATSAPP_NUMBER = '5519998275676'
 export const WHATSAPP_MESSAGE =
   'Olá! Gostaria de solicitar um orçamento da BioSafe Pest.'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`

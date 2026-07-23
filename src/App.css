@@ -691,6 +691,15 @@
   border-radius: 10px;
 }
 
+.form-error {
+  padding: 0.85rem 1rem;
+  background: #fde8e8;
+  color: #8a1f1f;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 10px;
+}
+
 /* Footer */
 .site-footer {
   background: var(--green-950);
