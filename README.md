@@ -24,3 +24,15 @@ Atualize o número e os dados em `src/data.js`:
 - `CONTACT.phone`
 - `CONTACT.email`
 - `CONTACT.address`
+
+## API do formulário
+
+O formulário de orçamento envia `POST` para a API (`biosafe-api`).
+
+Crie `.env` (ou `.env.local`) com:
+
+```bash
+VITE_API_URL=http://localhost:3000
+```
+
+Em produção, use a URL do API Gateway após o deploy do `biosafe-api`.
