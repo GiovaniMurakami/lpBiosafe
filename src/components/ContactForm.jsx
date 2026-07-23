@@ -97,7 +97,7 @@ export default function ContactForm({ onOpenPrivacy }) {
                 value={form.phone}
                 onChange={onChange}
                 required
-                placeholder="(11) 99999-9999"
+                placeholder="(19) 99827-5676"
                 autoComplete="tel"
               />
             </label>

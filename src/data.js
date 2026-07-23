@@ -1,12 +1,12 @@
-export const WHATSAPP_NUMBER = '5511999999999'
+export const WHATSAPP_NUMBER = '5519994730022'
 export const WHATSAPP_MESSAGE =
   'Olá! Gostaria de solicitar um orçamento da BioSafe Pest.'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
 export const CONTACT = {
-  phone: '(11) 99999-9999',
-  email: 'contato@biosafepest.com.br',
-  privacyEmail: 'privacidade@biosafepest.com.br',
+  phone: '(19) 99827-5676',
+  email: 'sac@biosafepest.com.br',
+  privacyEmail: 'sac@biosafepest.com.br',
   address: 'São Paulo, SP — Atendimento em todo o Brasil',
 }
 
