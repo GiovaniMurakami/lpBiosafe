@@ -35,4 +35,4 @@ Crie `.env` (ou `.env.local`) com:
 VITE_API_URL=http://localhost:3000
 ```
 
-Em produção, use a URL do API Gateway após o deploy do `biosafe-api`.
+Em produção (Amplify), defina `VITE_API_URL` em **Hosting → Environment variables** (ex.: `https://xxxx.execute-api.us-east-1.amazonaws.com/dev`) e **dispare um novo build** — o Vite embute a variável no bundle. O `amplify.yml` grava `.env.production` na build para garantir isso.
